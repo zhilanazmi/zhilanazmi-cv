@@ -49,7 +49,7 @@ export interface CVData {
 
 export const cvData: CVData = {
   name: "Zhillan Azmi",
-  title: "Fullstack Developer | Marketing Content Creator",
+  title: "Fullstack Developer | Bug Hunter",
   location: "Bandung, Indonesia",
   phone: "085159616116",
   email: "zhilannazmi@gmail.com",
