@@ -170,7 +170,7 @@ export const cvData: CVData = {
       institution: "Institut Teknologi Nasional Bandung",
       period: "2022 - Present",
       degree: "Undergraduate",
-      detail: "Third Year Informatics Student - GPA 3.30"
+      detail: "Final Year Informatics Student"
     },
     {
       institution: "SMAN 10 Bandung",
