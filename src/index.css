@@ -2,108 +2,113 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Zhillan Azmi Portfolio - Dev Tool Retro Style */
-/* All colors in HSL */
+/* Zhillan Azmi Portfolio - Gittodoc Style */
+/* Cream/Beige with Orange accents */
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap');
 
 @layer base {
   :root {
-    /* Core coral/salmon palette */
-    --background: 12 80% 85%;
-    --foreground: 0 0% 8%;
+    /* Cream/Off-white background */
+    --background: 40 30% 96%;
+    --foreground: 0 0% 10%;
 
-    --card: 12 75% 88%;
-    --card-foreground: 0 0% 8%;
+    /* Beige/Cream cards */
+    --card: 40 40% 92%;
+    --card-foreground: 0 0% 10%;
 
-    --popover: 12 75% 90%;
-    --popover-foreground: 0 0% 8%;
+    --popover: 40 40% 94%;
+    --popover-foreground: 0 0% 10%;
 
-    /* Primary = Dark/Black for buttons and accents */
-    --primary: 0 0% 8%;
-    --primary-foreground: 12 80% 85%;
+    /* Primary = Dark/Black for text and borders */
+    --primary: 0 0% 15%;
+    --primary-foreground: 40 30% 96%;
 
-    /* Secondary = Lighter coral */
-    --secondary: 12 60% 78%;
-    --secondary-foreground: 0 0% 8%;
+    /* Secondary = Light beige */
+    --secondary: 40 35% 88%;
+    --secondary-foreground: 0 0% 10%;
 
-    --muted: 12 40% 75%;
-    --muted-foreground: 0 0% 25%;
+    --muted: 40 20% 85%;
+    --muted-foreground: 0 0% 35%;
 
-    /* Accent = Cream/Off-white */
-    --accent: 40 50% 95%;
-    --accent-foreground: 0 0% 8%;
+    /* Accent = Orange for CTA buttons */
+    --accent: 35 90% 70%;
+    --accent-foreground: 0 0% 10%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 8%;
-    --input: 0 0% 8%;
-    --ring: 0 0% 8%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 0 0% 15%;
 
-    --radius: 0.375rem;
+    --radius: 0.75rem;
 
     /* Custom design tokens */
-    --coral: 12 80% 75%;
-    --coral-light: 12 80% 85%;
-    --coral-dark: 12 70% 65%;
-    --cream: 40 50% 95%;
-    --shadow-offset: 4px;
+    --cream: 40 40% 92%;
+    --cream-light: 40 30% 96%;
+    --orange: 35 90% 65%;
+    --orange-light: 35 85% 75%;
+    --coral: 350 80% 65%;
+    --teal: 160 70% 45%;
+    --shadow-offset: 5px;
     --border-thick: 3px;
 
     /* Sidebar (keeping for compatibility) */
-    --sidebar-background: 12 80% 82%;
-    --sidebar-foreground: 0 0% 8%;
-    --sidebar-primary: 0 0% 8%;
-    --sidebar-primary-foreground: 12 80% 85%;
-    --sidebar-accent: 12 60% 78%;
-    --sidebar-accent-foreground: 0 0% 8%;
-    --sidebar-border: 0 0% 8%;
-    --sidebar-ring: 0 0% 8%;
+    --sidebar-background: 40 30% 94%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 0 0% 15%;
+    --sidebar-primary-foreground: 40 30% 96%;
+    --sidebar-accent: 40 35% 88%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 0 0% 15%;
   }
 
   .dark {
-    --background: 0 0% 6%;
-    --foreground: 12 80% 85%;
+    --background: 0 0% 8%;
+    --foreground: 40 30% 92%;
 
-    --card: 0 0% 10%;
-    --card-foreground: 12 80% 85%;
+    --card: 0 0% 12%;
+    --card-foreground: 40 30% 92%;
 
-    --popover: 0 0% 10%;
-    --popover-foreground: 12 80% 85%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 40 30% 92%;
 
-    --primary: 12 80% 75%;
-    --primary-foreground: 0 0% 8%;
+    --primary: 40 30% 92%;
+    --primary-foreground: 0 0% 10%;
 
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 12 80% 85%;
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 40 30% 92%;
 
-    --muted: 0 0% 20%;
-    --muted-foreground: 12 40% 70%;
+    --muted: 0 0% 22%;
+    --muted-foreground: 40 20% 70%;
 
-    --accent: 0 0% 15%;
-    --accent-foreground: 12 80% 85%;
+    --accent: 35 85% 60%;
+    --accent-foreground: 0 0% 10%;
 
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 12 80% 85%;
+    --destructive-foreground: 40 30% 92%;
 
-    --border: 12 60% 50%;
-    --input: 0 0% 20%;
-    --ring: 12 80% 75%;
+    --border: 40 30% 70%;
+    --input: 0 0% 22%;
+    --ring: 35 85% 60%;
 
-    --coral: 12 80% 75%;
-    --coral-light: 12 70% 60%;
-    --coral-dark: 12 85% 45%;
-    --cream: 40 20% 90%;
+    --cream: 40 20% 85%;
+    --cream-light: 40 15% 90%;
+    --orange: 35 80% 55%;
+    --orange-light: 35 75% 65%;
+    --coral: 350 70% 55%;
+    --teal: 160 60% 40%;
 
-    --sidebar-background: 0 0% 8%;
-    --sidebar-foreground: 12 80% 85%;
-    --sidebar-primary: 12 80% 75%;
-    --sidebar-primary-foreground: 0 0% 8%;
-    --sidebar-accent: 0 0% 15%;
-    --sidebar-accent-foreground: 12 80% 85%;
-    --sidebar-border: 0 0% 20%;
-    --sidebar-ring: 12 80% 75%;
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 40 30% 92%;
+    --sidebar-primary: 35 85% 60%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 0 0% 18%;
+    --sidebar-accent-foreground: 40 30% 92%;
+    --sidebar-border: 0 0% 25%;
+    --sidebar-ring: 35 85% 60%;
   }
 }
 
@@ -114,21 +119,19 @@
 
   body {
     @apply bg-background text-foreground font-body antialiased;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    background-blend-mode: soft-light;
-    background-size: 150px;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display uppercase tracking-wide;
+    @apply font-display tracking-tight;
   }
 }
 
 @layer components {
-  /* Dev tool style card */
+  /* Main card with thick border and offset shadow */
   .dev-card {
-    @apply bg-card border-border rounded-lg relative;
+    @apply bg-card border-border relative;
     border-width: var(--border-thick);
+    border-radius: var(--radius);
     box-shadow: var(--shadow-offset) var(--shadow-offset) 0 hsl(var(--border));
     transition: all 0.2s ease;
   }
@@ -140,66 +143,62 @@
 
   /* Command bar style input */
   .command-bar {
-    @apply bg-accent border-border rounded-lg px-4 py-3 flex items-center gap-3;
+    @apply bg-card border-border px-5 py-4 flex items-center gap-3;
     border-width: var(--border-thick);
+    border-radius: var(--radius);
     box-shadow: var(--shadow-offset) var(--shadow-offset) 0 hsl(var(--border));
   }
 
   /* Tag/Badge style */
   .skill-tag {
-    @apply inline-flex items-center px-3 py-1 text-sm font-mono font-bold uppercase tracking-wider;
-    @apply bg-accent text-foreground border-border rounded;
+    @apply inline-flex items-center px-3 py-1.5 text-sm font-mono font-medium;
+    @apply bg-card text-foreground border-border rounded-md;
     border-width: 2px;
   }
 
-  /* Bold section headers */
+  /* Section headers - elegant serif */
   .section-header {
-    @apply text-4xl md:text-5xl font-display uppercase tracking-wider;
-    text-shadow: 3px 3px 0 hsl(var(--coral-dark));
-  }
-
-  /* Retro button base */
-  .retro-btn {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-display text-lg uppercase tracking-wider;
-    @apply border-border bg-primary text-primary-foreground rounded-lg;
-    border-width: var(--border-thick);
-    box-shadow: var(--shadow-offset) var(--shadow-offset) 0 hsl(var(--border));
-    transition: all 0.15s ease;
-  }
-
-  .retro-btn:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0 hsl(var(--border));
-  }
-
-  .retro-btn:active {
-    transform: translate(2px, 2px);
-    box-shadow: 0 0 0 hsl(var(--border));
-  }
-
-  .retro-btn-secondary {
-    @apply retro-btn bg-accent text-foreground;
+    @apply text-4xl md:text-5xl font-display font-bold;
   }
 
   /* App header bar */
   .app-header {
-    @apply w-full bg-card border-b-border flex items-center justify-between px-4 py-2;
-    border-bottom-width: var(--border-thick);
+    @apply w-full bg-background flex items-center justify-between px-4 py-3;
+    border-bottom: 2px solid hsl(var(--border) / 0.15);
   }
 
   /* Sticker-like elements */
   .sticker {
-    @apply inline-block px-4 py-2 font-display text-sm uppercase tracking-wider rotate-[-2deg];
-    @apply bg-accent text-foreground border-border rounded;
+    @apply inline-block px-4 py-2 font-mono text-sm tracking-wide;
+    @apply bg-card text-foreground border-border rounded-lg;
     border-width: 2px;
-    box-shadow: 2px 2px 0 hsl(var(--border));
+    box-shadow: 3px 3px 0 hsl(var(--border));
+  }
+
+  /* Orange CTA button */
+  .btn-orange {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-body font-semibold text-base;
+    @apply border-border rounded-lg;
+    background-color: hsl(var(--orange));
+    border-width: 2px;
+    box-shadow: 3px 3px 0 hsl(var(--border));
+    transition: all 0.15s ease;
+  }
+
+  .btn-orange:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 hsl(var(--border));
+  }
+
+  .btn-orange:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 hsl(var(--border));
   }
 
   /* Print styles for resume */
   @media print {
     body {
       background: white !important;
-      background-image: none !important;
     }
     
     .no-print {
@@ -215,11 +214,11 @@
 
 @layer utilities {
   .text-shadow-retro {
-    text-shadow: 3px 3px 0 hsl(var(--border));
+    text-shadow: 3px 3px 0 hsl(var(--border) / 0.15);
   }
 
   .text-shadow-light {
-    text-shadow: 2px 2px 0 hsl(var(--coral-dark));
+    text-shadow: 2px 2px 0 hsl(var(--muted) / 0.5);
   }
 
   .animate-float {
@@ -237,7 +236,16 @@
 
   @keyframes wiggle {
     0%, 100% { transform: rotate(0deg); }
-    25% { transform: rotate(-3deg); }
-    75% { transform: rotate(3deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+  }
+
+  .animate-sparkle {
+    animation: sparkle 2s ease-in-out infinite;
+  }
+
+  @keyframes sparkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    50% { transform: scale(1.1) rotate(5deg); opacity: 0.8; }
   }
 }
