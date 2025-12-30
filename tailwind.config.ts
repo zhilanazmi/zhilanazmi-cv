@@ -73,9 +73,8 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        display: ["Playfair Display", "Georgia", "serif"],
-        mono: ["Space Mono", "monospace"],
-        body: ["Inter", "system-ui", "sans-serif"],
+        body: ['Space Grotesk', 'sans-serif'],
+        mono: ['Space Mono', 'monospace'],
       },
       keyframes: {
         "accordion-down": {
