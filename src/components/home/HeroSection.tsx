@@ -28,9 +28,9 @@ export function HeroSection() {
       </div>
 
       <div className="max-w-3xl mx-auto text-center relative z-10">
-        {/* Name with elegant serif styling */}
+        {/* Name */}
         <h1 
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-bold mb-6 animate-fade-in leading-tight"
+          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-6 animate-fade-in leading-tight"
         >
           {cvData.name.split(" ")[0]}
           <br />
