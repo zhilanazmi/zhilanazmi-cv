@@ -53,7 +53,7 @@ export const cvData: CVData = {
   location: "Bandung, Indonesia",
   phone: "085159616116",
   email: "zhilannazmi@gmail.com",
-  website: "https://zhilanazmi.com",
+  website: "https://zhilanazmi.id",
   
   summary: "A third-year student at Institut Teknologi Nasional Bandung. Informatics undergraduate student with strong skills in web development and content creator. Currently active as a Web Developer with over 3 years of experience, contributing to the development of user-friendly and responsive web applications. Involved with Plastic Guardian Organizations in Bandung, Indonesia, leveraging expertise in HTML, CSS, and JavaScript to create visually appealing designs and optimize landing pages for various devices. Experienced in social media content creation, with proven success in increasing engagement on platforms such as Instagram, LinkedIn, and Facebook. Additionally, passionate about cybersecurity, including identifying vulnerabilities in applications or websites.",
 
@@ -176,7 +176,7 @@ export const cvData: CVData = {
       institution: "SMAN 10 Bandung",
       period: "2018 - 2021",
       degree: "High School",
-      detail: "Natural Science – Grade 81"
+      detail: "Natural Science"
     }
   ],
 
@@ -208,10 +208,10 @@ export const cvData: CVData = {
   ],
 
   socialLinks: [
-    { platform: "GitHub", url: "https://github.com/zhillanazmi", icon: "github" },
-    { platform: "LinkedIn", url: "https://linkedin.com/in/zhillanazmi", icon: "linkedin" },
+    { platform: "GitHub", url: "https://github.com/zhilanazmi", icon: "github" },
+    { platform: "LinkedIn", url: "https://linkedin.com/in/zhilanazmi", icon: "linkedin" },
     { platform: "Email", url: "mailto:zhilannazmi@gmail.com", icon: "mail" },
-    { platform: "Instagram", url: "https://instagram.com/zhillanazmi", icon: "instagram" }
+    { platform: "Instagram", url: "https://instagram.com/zhilanazmi", icon: "instagram" }
   ],
 
   keywords: [
