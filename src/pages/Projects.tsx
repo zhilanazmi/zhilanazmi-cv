@@ -1,6 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { cvData } from "@/data/cv-data";
+import { cvDataI18n } from "@/data/cv-data-i18n";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { Button } from "@/components/ui/button";
 import { Helmet } from "react-helmet-async";
 import { useState } from "react";
@@ -14,20 +15,6 @@ import {
   Palette,
   Shield
 } from "lucide-react";
-
-// Derive projects from experience
-const projects = cvData.experience
-  .filter((exp) => exp.type === "internship" || exp.type === "professional")
-  .map((exp) => ({
-    title: exp.company,
-    role: exp.role,
-    period: exp.period,
-    location: exp.location,
-    description: exp.highlights.slice(0, 2).join(" "),
-    highlights: exp.highlights,
-    tags: deriveTagsFromHighlights(exp.highlights, exp.role),
-    category: deriveCategoryFromRole(exp.role),
-  }));
 
 function deriveTagsFromHighlights(highlights: string[], role: string): string[] {
   const tags: string[] = [];
@@ -56,8 +43,6 @@ function deriveCategoryFromRole(role: string): string {
   return "Web Development";
 }
 
-const categories = ["All", "Fullstack", "Backend", "Frontend", "Web Development"];
-
 const categoryIcons: Record<string, React.ReactNode> = {
   "Fullstack": <Code className="h-4 w-4" />,
   "Backend": <Server className="h-4 w-4" />,
@@ -67,17 +52,36 @@ const categoryIcons: Record<string, React.ReactNode> = {
 };
 
 const Projects = () => {
+  const { language, t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState("All");
 
-  const filteredProjects = activeCategory === "All" 
+  // Derive projects from experience
+  const projects = cvDataI18n.experience
+    .filter((exp) => exp.type === "internship" || exp.type === "professional")
+    .map((exp) => ({
+      title: exp.company,
+      role: exp.role[language],
+      period: exp.period[language],
+      location: exp.location,
+      description: exp.highlights[language].slice(0, 2).join(" "),
+      highlights: exp.highlights[language],
+      tags: deriveTagsFromHighlights(exp.highlights[language], exp.role[language]),
+      category: deriveCategoryFromRole(exp.role[language]),
+    }));
+
+  const categories = language === 'en' 
+    ? ["All", "Fullstack", "Backend", "Frontend", "Web Development"]
+    : ["Semua", "Fullstack", "Backend", "Frontend", "Web Development"];
+
+  const filteredProjects = activeCategory === "All" || activeCategory === "Semua"
     ? projects 
     : projects.filter((p) => p.category === activeCategory || p.tags.includes(activeCategory));
 
   return (
     <>
       <Helmet>
-        <title>Projects - {cvData.name}</title>
-        <meta name="description" content={`Professional projects and work experience of ${cvData.name}`} />
+        <title>Projects - {cvDataI18n.name}</title>
+        <meta name="description" content={`Professional projects and work experience of ${cvDataI18n.name}`} />
       </Helmet>
 
       <div className="min-h-screen flex flex-col">
@@ -88,10 +92,10 @@ const Projects = () => {
             {/* Page Header */}
             <div className="text-center mb-12">
               <h1 className="section-header text-5xl md:text-6xl mb-4">
-                Projects & Work
+                {t('projects.title')}
               </h1>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                A collection of professional projects and work experience showcasing my skills in web development and software engineering.
+                {t('projects.subtitle')}
               </p>
             </div>
 
@@ -172,14 +176,14 @@ const Projects = () => {
             {filteredProjects.length === 0 && (
               <div className="text-center py-16">
                 <p className="text-muted-foreground font-mono">
-                  No projects found for this category.
+                  {language === 'en' ? 'No projects found for this category.' : 'Tidak ada proyek ditemukan untuk kategori ini.'}
                 </p>
                 <Button 
                   variant="outline" 
                   className="mt-4"
-                  onClick={() => setActiveCategory("All")}
+                  onClick={() => setActiveCategory(language === 'en' ? "All" : "Semua")}
                 >
-                  View All Projects
+                  {language === 'en' ? 'View All Projects' : 'Lihat Semua Proyek'}
                 </Button>
               </div>
             )}

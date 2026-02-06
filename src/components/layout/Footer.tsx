@@ -1,4 +1,5 @@
-import { cvData } from "@/data/cv-data";
+import { cvDataI18n } from "@/data/cv-data-i18n";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { Github, Linkedin, Mail, Instagram, Heart } from "lucide-react";
 
 const iconMap: Record<string, React.ReactNode> = {
@@ -9,6 +10,7 @@ const iconMap: Record<string, React.ReactNode> = {
 };
 
 export function Footer() {
+  const { language } = useLanguage();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -17,13 +19,13 @@ export function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           {/* Copyright */}
           <p className="font-mono text-sm text-muted-foreground flex items-center gap-1">
-            © {currentYear} {cvData.name}. Built with{" "}
-            <Heart className="h-4 w-4 text-coral fill-coral" /> in Bandung
+            © {currentYear} {cvDataI18n.name}. {language === 'en' ? 'Built with' : 'Dibuat dengan'}{" "}
+            <Heart className="h-4 w-4 text-coral fill-coral" /> {language === 'en' ? 'in Bandung' : 'di Bandung'}
           </p>
 
           {/* Social Links */}
           <div className="flex items-center gap-4">
-            {cvData.socialLinks.map((link) => (
+            {cvDataI18n.socialLinks.map((link) => (
               <a
                 key={link.platform}
                 href={link.url}

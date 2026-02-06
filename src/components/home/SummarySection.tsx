@@ -1,22 +1,25 @@
-import { cvData } from "@/data/cv-data";
+import { cvDataI18n } from "@/data/cv-data-i18n";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { MapPin, GraduationCap, Briefcase } from "lucide-react";
 
 export function SummarySection() {
+  const { language, t } = useLanguage();
+  
   const highlights = [
     {
       icon: <Briefcase className="h-6 w-6" />,
-      label: "Experience",
-      value: "3+ Years",
+      label: language === 'en' ? "Experience" : "Pengalaman",
+      value: language === 'en' ? "3+ Years" : "3+ Tahun",
     },
     {
       icon: <GraduationCap className="h-6 w-6" />,
-      label: "Education",
+      label: language === 'en' ? "Education" : "Pendidikan",
       value: "Informatics @ ITENAS",
     },
     {
       icon: <MapPin className="h-6 w-6" />,
-      label: "Location",
-      value: cvData.location,
+      label: language === 'en' ? "Location" : "Lokasi",
+      value: cvDataI18n.location,
     },
   ];
 
@@ -44,9 +47,9 @@ export function SummarySection() {
 
         {/* Summary Text */}
         <div className="dev-card p-8">
-          <h2 className="section-header text-3xl mb-6">About Me</h2>
+          <h2 className="section-header text-3xl mb-6">{t('summary.title')}</h2>
           <p className="text-lg leading-relaxed text-muted-foreground">
-            {cvData.summary}
+            {cvDataI18n.summary[language]}
           </p>
         </div>
       </div>

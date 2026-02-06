@@ -1,19 +1,21 @@
 import { Link, useLocation } from "react-router-dom";
-import { Search, Menu, X } from "lucide-react";
+import { Search, Menu, X, Languages } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { CommandDialog } from "@/components/CommandBar";
-
-const navLinks = [
-  { label: "Home", path: "/" },
-  { label: "Resume", path: "/resume" },
-  { label: "Projects", path: "/projects" },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export function Header() {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
+  const { language, setLanguage, t } = useLanguage();
+
+  const navLinks = [
+    { label: t('nav.home'), path: "/" },
+    { label: t('nav.resume'), path: "/resume" },
+    { label: t('nav.projects'), path: "/projects" },
+  ];
 
   return (
     <>
@@ -47,6 +49,20 @@ export function Header() {
 
         {/* Actions */}
         <div className="flex items-center gap-2">
+          {/* Language Toggle */}
+          <Button
+            variant="icon"
+            size="icon"
+            onClick={() => setLanguage(language === 'en' ? 'id' : 'en')}
+            className="relative"
+            aria-label="Toggle language"
+          >
+            <Languages className="h-4 w-4" />
+            <span className="absolute -bottom-1 -right-1 text-[8px] font-bold bg-primary text-primary-foreground rounded px-1">
+              {language.toUpperCase()}
+            </span>
+          </Button>
+          
           <Button
             variant="icon"
             size="icon"
@@ -93,14 +109,22 @@ export function Header() {
             ))}
             <Button
               variant="outline"
+              onClick={() => setLanguage(language === 'en' ? 'id' : 'en')}
+              className="justify-start mt-2"
+            >
+              <Languages className="h-4 w-4 mr-2" />
+              {language === 'en' ? 'Bahasa Indonesia' : 'English'}
+            </Button>
+            <Button
+              variant="outline"
               onClick={() => {
                 setMobileMenuOpen(false);
                 setCommandOpen(true);
               }}
-              className="justify-start mt-2"
+              className="justify-start"
             >
               <Search className="h-4 w-4 mr-2" />
-              Search...
+              {t('nav.search')}...
             </Button>
           </nav>
         </div>

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { cvData } from "@/data/cv-data";
+import { cvDataI18n } from "@/data/cv-data-i18n";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { ArrowRight, FileText, Github, Linkedin, Mail, Instagram, Sparkles } from "lucide-react";
 
 const iconMap: Record<string, React.ReactNode> = {
@@ -11,6 +12,7 @@ const iconMap: Record<string, React.ReactNode> = {
 };
 
 export function HeroSection() {
+  const { language, t } = useLanguage();
   return (
     <section className="min-h-[calc(100vh-60px)] flex items-center justify-center py-12 px-4">
       <div className="max-w-4xl mx-auto text-center">
@@ -27,9 +29,9 @@ export function HeroSection() {
           className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-display uppercase tracking-wider mb-4 animate-fade-in"
           style={{ animationDelay: "0.1s" }}
         >
-          <span className="text-shadow-retro">{cvData.name.split(" ")[0]}</span>
+          <span className="text-shadow-retro">{cvDataI18n.name.split(" ")[0]}</span>
           <br />
-          <span className="text-shadow-light">{cvData.name.split(" ")[1]}</span>
+          <span className="text-shadow-light">{cvDataI18n.name.split(" ")[1]}</span>
         </h1>
 
         {/* Title */}
@@ -37,7 +39,7 @@ export function HeroSection() {
           className="text-xl md:text-2xl font-mono text-muted-foreground mb-8 animate-fade-in"
           style={{ animationDelay: "0.2s" }}
         >
-          {cvData.title}
+          {cvDataI18n.title[language]}
         </p>
 
         {/* Command bar visual - decorative */}
@@ -63,12 +65,12 @@ export function HeroSection() {
           <Button variant="hero" size="xl" asChild>
             <Link to="/resume">
               <FileText className="h-5 w-5" />
-              View Resume
+              {t('hero.cta.resume')}
             </Link>
           </Button>
           <Button variant="outline" size="xl" asChild>
             <Link to="/projects">
-              Explore Projects
+              {t('nav.projects')}
               <ArrowRight className="h-5 w-5" />
             </Link>
           </Button>
@@ -79,7 +81,7 @@ export function HeroSection() {
           className="flex items-center justify-center gap-3 animate-fade-in"
           style={{ animationDelay: "0.5s" }}
         >
-          {cvData.socialLinks.map((link) => (
+          {cvDataI18n.socialLinks.map((link) => (
             <a
               key={link.platform}
               href={link.url}
