@@ -55,7 +55,7 @@ export const cvData: CVData = {
   email: "zhilannazmi@gmail.com",
   website: "https://zhilanazmi.id",
   
-  summary: "A third-year student at Institut Teknologi Nasional Bandung. Informatics undergraduate student with strong skills in web development and content creator. Currently active as a Web Developer with over 3 years of experience, contributing to the development of user-friendly and responsive web applications. Involved with Plastic Guardian Organizations in Bandung, Indonesia, leveraging expertise in HTML, CSS, and JavaScript to create visually appealing designs and optimize landing pages for various devices. Experienced in social media content creation, with proven success in increasing engagement on platforms such as Instagram, LinkedIn, and Facebook. Additionally, passionate about cybersecurity, including identifying vulnerabilities in applications or websites.",
+  summary: "A final-year student at Institut Teknologi Nasional Bandung. Informatics undergraduate student with strong skills in web development and content creator. Currently active as a Web Developer with over 3 years of experience, contributing to the development of user-friendly and responsive web applications. Involved with Plastic Guardian Organizations in Bandung, Indonesia, leveraging expertise in HTML, CSS, and JavaScript to create visually appealing designs and optimize landing pages for various devices. Experienced in social media content creation, with proven success in increasing engagement on platforms such as Instagram, LinkedIn, and Facebook. Additionally, passionate about cybersecurity, including identifying vulnerabilities in applications or websites.",
 
   experience: [
     {
@@ -93,7 +93,7 @@ export const cvData: CVData = {
       location: "Bandung, Indonesia",
       role: "Head of Research and Technology Department",
       type: "organization",
-      period: "January 2025 – Present",
+      period: "January 2025 – December 2025",
       highlights: [
         "Carry out strategic design and technical implementation in developing academic quality and technological development through training, education, and evaluation of member performance by paying attention to the output produced in each activity"
       ]
@@ -127,7 +127,7 @@ export const cvData: CVData = {
       location: "Bandung, Indonesia",
       role: "Web Developer",
       type: "professional",
-      period: "September 2023 – Present",
+      period: "September – October 2023",
       highlights: [
         "Manage Landing Page to responsive and optimized for various devices and screen sizes, including desktops, tablets, and mobile devices",
         "Provide support and maintenance for existing web applications, troubleshoot issues, and implement updates and enhancements as needed",

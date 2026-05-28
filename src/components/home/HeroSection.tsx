@@ -49,8 +49,7 @@ export function HeroSection() {
         >
           <span className="text-muted-foreground font-mono text-sm">{">"}</span>
           <span className="font-mono text-sm flex-1 text-left">
-            Building web apps for <span className="font-bold">3+ years</span> • Currently at{" "}
-            <span className="font-bold">PT. Timah Industri</span>
+            Building web apps for <span className="font-bold">3+ years</span> • Currently available for new opportunities
           </span>
           <kbd className="hidden sm:inline-flex h-6 items-center gap-1 rounded border-2 border-border bg-card px-2 font-mono text-xs">
             ⌘K

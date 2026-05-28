@@ -372,3 +372,4 @@ export const cvDataI18n: CVDataI18n = {
   ]
 };
 
+
